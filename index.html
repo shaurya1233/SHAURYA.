@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANATANA — The Living Dharma | Vedic Wisdom, Sacred Geometry & Divine Chants</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            saffron: {
+              50: '#fff5ed',
+              100: '#ffe8d5',
+              400: '#ff8a3d',
+              500: '#ff6600',
+              600: '#e65100',
+              700: '#bf360c',
+            },
+            gold: {
+              300: '#fef08a',
+              400: '#facc15',
+              500: '#ffd700',
+              600: '#d4af37',
+              700: '#aa7c11',
+            },
+            maroon: {
+              800: '#58111a',
+              900: '#3b0a10',
+              950: '#230408',
+            },
+            slate: {
+              850: '#131826',
+              900: '#0f0f1a',
+              950: '#080811',
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cinzelDeco: ['Cinzel Decorative', 'serif'],
+            devanagari: ['Noto Serif Devanagari', 'serif'],
+            rozha: ['Rozha One', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f1a; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff6600; }
+
+    /* CSS Custom Properties & Dynamic Theme Switching */
+    :root {
+      --bg-primary: #fff8e7;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --text-main: #2c1810;
+      --text-muted: #6b4c3b;
+      --border-color: rgba(212, 175, 55, 0.3);
+      --accent-gold: #d4af37;
+      --accent-saffron: #e65100;
+      --glow: rgba(212, 175, 55, 0.2);
+    }
+    .dark {
+      --bg-primary: #0f0f1a;
+      --bg-card: rgba(19, 24, 38, 0.75);
+      --text-main: #f3e9d2;
+      --text-muted: #a0a5b5;
+      --border-color: rgba(212, 175, 55, 0.25);
+      --accent-gold: #ffd700;
+      --accent-saffron: #ff6600;
+      --glow: rgba(255, 215, 0, 0.25);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Glassmorphism Card Style */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #ffd700 0%, #ff8a3d 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 15px var(--glow);
+    }
+
+    .gold-border-glow:hover {
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Breathing Circle Animation */
+    @keyframes breatheBox {
+      0%, 100% { transform: scale(1); opacity: 0.6; box-shadow: 0 0 20px rgba(255,215,0,0.3); }
+      25% { transform: scale(1.4); opacity: 1; box-shadow: 0 0 50px rgba(255,102,0,0.8); }
+      50% { transform: scale(1.4); opacity: 0.9; box-shadow: 0 0 40px rgba(255,215,0,0.6); }
+      75% { transform: scale(1); opacity: 0.7; box-shadow: 0 0 20px rgba(212,175,55,0.4); }
+    }
+    .anim-breathe {
+      animation: breatheBox 16s infinite ease-in-out;
+    }
+
+    /* Floating Om Background Watermark */
+    .om-watermark {
+      position: absolute;
+      font-family: 'Noto Serif Devanagari', serif;
+      opacity: 0.03;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Audio visualizer bar animation */
+    @keyframes barPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 24px; }
+    }
+    .bar-anim {
+      animation: barPulse 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- BACKGROUND CANVAS (STARS & SACRED GEOMETRY PARTICLES) -->
+  <canvas id="heroBgCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 glass-card border-b border-gold-600/30 px-4 lg:px-8 py-3 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#home" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-saffron-600 to-gold-500 flex items-center justify-center text-slate-950 font-bold text-2xl shadow-lg group-hover:scale-105 transition-transform duration-300">
+          ॐ
+        </div>
+        <div>
+          <span class="font-cinzelDeco font-bold text-lg md:text-xl tracking-wider gold-gradient-text block leading-none">SANATANA</span>
+          <span class="text-[10px] tracking-[0.2em] text-saffron-500 font-semibold uppercase block">The Living Dharma</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center space-x-6 font-cinzel text-xs uppercase tracking-wider font-semibold">
+        <a href="#vault" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_scriptures">Scriptures</a>
+        <a href="#deities" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_deities">Pantheon</a>
+        <a href="#gallery" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500">🌺 Gallery</a>
+        <a href="#chants" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_audio">Sacred Chants</a>
+        <a href="#geometry" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_mandala">Mandala Studio</a>
+        <a href="#cosmology" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_yugas">Yugas & Time</a>
+        <a href="#meditation" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_meditation">Meditation</a>
+        <a href="#festivals" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_festivals">Festivals</a>
+        <a href="#quiz" class="hover:text-gold-400 transition-colors py-1 border-b-2 border-transparent hover:border-gold-500" data-i18n="nav_quiz">Wisdom Test</a>
+      </nav>
+
+      <!-- Right Controls: Global Search, Language, Theme, Mobile Menu Button -->
+      <div class="flex items-center space-x-3">
+        
+        <!-- Global Search Input Trigger -->
+        <button id="openSearchBtn" class="p-2 rounded-full hover:bg-gold-500/10 text-gold-400 transition-colors" title="Global Search (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Bookmarks Quick View Button -->
+        <button id="openBookmarksBtn" class="p-2 rounded-full hover:bg-gold-500/10 text-gold-400 transition-colors relative" title="Saved Bookmarks">
+          <i class="fa-solid fa-bookmark"></i>
+          <span id="bookmarkBadge" class="hidden absolute top-0 right-0 w-4 h-4 bg-saffron-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <select id="langSelector" class="bg-slate-900 border border-gold-600/40 text-gold-400 text-xs rounded-lg px-2 py-1 focus:outline-none focus:border-gold-400 font-cinzel cursor-pointer">
+          <option value="en">EN (English)</option>
+          <option value="hi">HI (हिन्दी)</option>
+          <option value="sa">SA (संस्कृतम्)</option>
+        </select>
+
+        <!-- Light/Dark Mode Toggle -->
+        <button id="themeToggleBtn" class="p-2 rounded-full hover:bg-gold-500/10 text-gold-400 transition-colors" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon text-base" id="themeIcon"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2 text-gold-400 focus:outline-none">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden mt-3 pt-3 border-t border-gold-600/30 font-cinzel text-sm flex flex-col space-y-3 pb-2">
+      <a href="#vault" class="mobile-nav-link hover:text-gold-400 px-2 py-1">📜 Scriptures Vault</a>
+      <a href="#deities" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🔱 Divine Pantheon</a>
+      <a href="#gallery" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🌺 Divine Gallery</a>
+      <a href="#chants" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🎶 Sacred Chants Player</a>
+      <a href="#geometry" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🎨 Mandala & Sri Yantra</a>
+      <a href="#cosmology" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🌌 Yugas & Cosmology</a>
+      <a href="#meditation" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🧘 Pranayama & Meditation</a>
+      <a href="#festivals" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🗓️ Sacred Panchang Calendar</a>
+      <a href="#quiz" class="mobile-nav-link hover:text-gold-400 px-2 py-1">🧠 Dharma Wisdom Quiz</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow z-10 relative">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative py-16 md:py-24 px-4 overflow-hidden flex flex-col items-center justify-center text-center">
+      
+      <!-- Glowing Sacred Om Aura -->
+      <div class="relative mb-6 group cursor-pointer" id="heroOmTrigger" title="Click to trigger Cosmic Om Soundscape">
+        <div class="absolute inset-0 rounded-full bg-saffron-500/20 blur-3xl animate-pulse"></div>
+        <div class="text-7xl md:text-9xl font-devanagari font-bold gold-gradient-text transform transition duration-500 hover:scale-110 drop-shadow-[0_0_35px_rgba(255,215,0,0.6)]">
+          ॐ
+        </div>
+        <div class="text-xs font-cinzel text-gold-400 mt-2 tracking-widest uppercase opacity-80 group-hover:opacity-100">
+          <i class="fa-solid fa-volume-high mr-1"></i> Click to Chant Om (432Hz)
+        </div>
+      </div>
+
+      <h1 class="font-cinzelDeco font-extrabold text-3xl md:text-6xl max-w-4xl tracking-wide leading-tight gold-gradient-text mb-4" data-i18n="hero_title">
+        SANATANA DHARMA — THE LIVING TRUTH
+      </h1>
+      
+      <p class="font-sans text-sm md:text-lg max-w-2xl text-slate-300 mb-8 leading-relaxed font-light" data-i18n="hero_desc">
+        Explore the uncreated, timeless wisdom of Vedic civilization. Journey through sacred scriptures, 3D Sri Yantra geometry, divine chants, cosmic yuga timelines, and pranayama meditation.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10 font-cinzel text-xs font-bold uppercase tracking-wider">
+        <a href="#vault" class="px-6 py-3 rounded-full bg-gradient-to-r from-saffron-600 to-gold-600 text-slate-950 shadow-lg hover:shadow-saffron-500/40 hover:scale-105 transition-all duration-300">
+          <i class="fa-solid fa-book-open mr-2"></i> Open Scriptures Vault
+        </a>
+        <a href="#chants" class="px-6 py-3 rounded-full glass-card border border-gold-500/50 text-gold-400 hover:bg-gold-500/10 hover:border-gold-400 hover:scale-105 transition-all duration-300">
+          <i class="fa-solid fa-circle-play mr-2"></i> Listen Chants
+        </a>
+        <a href="#geometry" class="px-6 py-3 rounded-full glass-card border border-saffron-500/50 text-saffron-400 hover:bg-saffron-500/10 hover:scale-105 transition-all duration-300">
+          <i class="fa-solid fa-palette mr-2"></i> Mandala Studio
+        </a>
+      </div>
+
+      <!-- HERO DEDICATION PHOTO COMPOSITION (SHAURYA & RAKESH JI) -->
+      <div class="w-full max-w-4xl glass-card rounded-2xl p-4 md:p-6 border border-gold-600/30 text-left mb-10 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 font-cinzel">
+          <!-- Rakesh Goyal Ji Photo Card -->
+          <div class="glass-card p-3 rounded-2xl border border-gold-600/40 flex items-center space-x-4 text-left w-full sm:w-auto shadow-lg hover:border-gold-400 transition-all flex-1">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-gold-500 shadow-md flex-shrink-0 bg-slate-900 flex items-center justify-center relative">
+              <img src="./rakeshjpg.jpg" alt="Rakesh Goyal Ji" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'text-gold-400 text-3xl font-bold font-devanagari\'>ॐ</div>';">
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-saffron-400 uppercase tracking-wider block">In Loving Dedication</span>
+              <h4 class="font-cinzel font-bold text-base md:text-lg text-gold-300">Rakesh Goyal Ji</h4>
+              <p class="text-xs text-slate-400 italic">My Maternal Grandfather</p>
+            </div>
+          </div>
+
+          <!-- Shaurya Photo Card -->
+          <div class="glass-card p-3 rounded-2xl border border-gold-600/40 flex items-center space-x-4 text-left w-full sm:w-auto shadow-lg hover:border-gold-400 transition-all flex-1">
+            <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-gold-500 shadow-md flex-shrink-0 bg-slate-900 flex items-center justify-center relative">
+              <img src="./shauryajpg.jpg" alt="SHAURYA" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'text-gold-400 text-3xl font-bold font-devanagari\'>ॐ</div>';">
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-saffron-400 uppercase tracking-wider block">Creator & Visionary</span>
+              <h4 class="font-cinzel font-bold text-base md:text-lg text-gold-300">SHAURYA</h4>
+              <p class="text-xs text-slate-400 italic">Sanatana Project</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE KALI YUGA COSMIC TIMER WIDGET -->
+      <div class="w-full max-w-4xl glass-card rounded-2xl p-6 border border-gold-600/30 text-left relative overflow-hidden shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 pb-3 border-b border-gold-600/20">
+          <div class="flex items-center space-x-3 mb-2 md:mb-0">
+            <i class="fa-solid fa-hourglass-half text-saffron-500 text-xl"></i>
+            <div>
+              <h3 class="font-cinzel font-bold text-sm md:text-base text-gold-400" data-i18n="yuga_timer_title">Live Cosmic Era Clock — Kali Yuga</h3>
+              <p class="text-xs text-slate-400">28th Mahayuga of Vaivasvata Manvantara (Brahma's 51st Year)</p>
+            </div>
+          </div>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-saffron-600/20 border border-saffron-500/40 text-saffron-400 self-start md:self-auto font-semibold">
+            Year 5,127 of Kali Yuga
+          </span>
+        </div>
+
+        <!-- Progress Bar for Kali Yuga -->
+        <div class="space-y-2 mb-4">
+          <div class="flex justify-between text-xs font-mono text-slate-300">
+            <span>Kali Yuga Elapsed: <strong>5,127 Years</strong> (Since 3102 BCE)</span>
+            <span>Total Duration: <strong>432,000 Years</strong></span>
+          </div>
+          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-gold-600/30">
+            <div id="yugaProgressBar" class="h-full bg-gradient-to-r from-saffron-600 via-gold-500 to-saffron-500 rounded-full transition-all duration-1000" style="width: 1.1868%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Progress: <strong id="yugaPercentText" class="text-gold-400">1.1868%</strong></span>
+            <span>Remaining: <strong class="text-slate-300">426,873 Years</strong></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
+          <div class="p-2 rounded-lg bg-slate-900/60 border border-gold-600/20">
+            <span class="block text-slate-400 text-[10px]">Satya Yuga</span>
+            <span class="font-semibold text-gold-400">1,728,000 Yrs</span>
+          </div>
+          <div class="p-2 rounded-lg bg-slate-900/60 border border-gold-600/20">
+            <span class="block text-slate-400 text-[10px]">Treta Yuga</span>
+            <span class="font-semibold text-gold-400">1,296,000 Yrs</span>
+          </div>
+          <div class="p-2 rounded-lg bg-slate-900/60 border border-gold-600/20">
+            <span class="block text-slate-400 text-[10px]">Dvapara Yuga</span>
+            <span class="font-semibold text-gold-400">864,000 Yrs</span>
+          </div>
+          <div class="p-2 rounded-lg bg-saffron-950/40 border border-saffron-500/40">
+            <span class="block text-saffron-400 text-[10px] font-bold">Kali Yuga (Current)</span>
+            <span class="font-bold text-saffron-400">432,000 Yrs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY SACRED VERSE (VERSE OF THE DAY) -->
+      <div class="w-full max-w-4xl glass-card rounded-2xl p-6 border border-saffron-600/30 text-left mt-8 relative overflow-hidden shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+            <h4 class="font-cinzel font-bold text-xs uppercase tracking-widest text-gold-400">Verse of the Day — Bhagavad Gita (2.47)</h4>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button id="copyVerseBtn" class="p-1.5 text-xs text-slate-400 hover:text-gold-400 transition-colors" title="Copy Verse">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+            <button id="bookmarkDailyVerseBtn" class="p-1.5 text-xs text-slate-400 hover:text-saffron-500 transition-colors" title="Bookmark Verse">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <blockquote class="font-devanagari text-lg md:text-xl text-gold-300 font-semibold mb-2 leading-relaxed">
+          "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥"
+        </blockquote>
+
+        <p class="font-serif italic text-xs md:text-sm text-slate-300 mb-3">
+          Karmaṇy-evādhikāras te mā phaleṣhu kadāchana | mā karma-phala-hetur bhūr mā te saṅgo ’stvakarmaṇi
+        </p>
+
+        <p class="font-sans text-xs md:text-sm text-slate-200 leading-relaxed border-l-2 border-saffron-500 pl-3">
+          <strong>Translation:</strong> You have a right to perform your prescribed duties, but never to the fruits of your actions. Never consider yourself the cause of the results of your activities, nor be attached to inaction.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- SECTION: SACRED SCRIPTURES VAULT -->
+    <section id="vault" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Vedic Knowledge Treasury</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text" data-i18n="scriptures_header">Sacred Scriptures Vault</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Scripture Tabs Selector -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8 border-b border-gold-600/30 pb-4 font-cinzel text-xs font-semibold">
+        <button class="scripture-tab-btn active px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-500 text-gold-400" data-tab="gita">Bhagavad Gita</button>
+        <button class="scripture-tab-btn px-4 py-2 rounded-lg glass-card border border-gold-600/20 text-slate-300 hover:text-gold-400" data-tab="vedas">The 4 Vedas</button>
+        <button class="scripture-tab-btn px-4 py-2 rounded-lg glass-card border border-gold-600/20 text-slate-300 hover:text-gold-400" data-tab="upanishads">10 Principal Upanishads</button>
+        <button class="scripture-tab-btn px-4 py-2 rounded-lg glass-card border border-gold-600/20 text-slate-300 hover:text-gold-400" data-tab="puranas">18 Mahapuranas</button>
+        <button class="scripture-tab-btn px-4 py-2 rounded-lg glass-card border border-gold-600/20 text-slate-300 hover:text-gold-400" data-tab="epics">Epics (Ramayana & Mahabharata)</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div id="scriptureTabContent" class="glass-card rounded-2xl p-6 md:p-8 min-h-[400px]">
+        <!-- Dynamic content rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION: DEITIES & DIVINE PANTHEON -->
+    <section id="deities" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Divine Manifestations</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text" data-i18n="deities_header">The Vedic Pantheon</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Explore the infinite aspects of the Supreme Brahman through sacred deity iconographies, mantras, and lore.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-saffron-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Deity Category Filters -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8 font-cinzel text-xs">
+        <button class="deity-filter-btn px-3 py-1.5 rounded-full bg-saffron-600 text-white font-bold" data-filter="all">All Deities</button>
+        <button class="deity-filter-btn px-3 py-1.5 rounded-full glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400" data-filter="trideva">Trideva (Trimurti)</button>
+        <button class="deity-filter-btn px-3 py-1.5 rounded-full glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400" data-filter="tridevi">Tridevi (Shakti)</button>
+        <button class="deity-filter-btn px-3 py-1.5 rounded-full glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400" data-filter="avataras">Avatars & Devatas</button>
+      </div>
+
+      <!-- Deity Cards Grid -->
+      <div id="deitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Deity cards populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION: DIVINE GALLERY (41 IMAGES) -->
+    <section id="gallery" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Divine Visual Darshan</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text">🌺 Divine Gallery</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Immerse yourself in sacred artwork, divine manifestations, and spiritual iconography across all 41 heritage images.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Gallery Controls (Search & Favorites Filter) -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div class="flex items-center space-x-2 font-cinzel text-xs">
+          <button id="galleryFilterAll" class="gallery-filter-btn active px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-500 text-gold-400 font-semibold transition-all">All 41 Sacred Images</button>
+          <button id="galleryFilterFavs" class="gallery-filter-btn px-4 py-2 rounded-lg glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400 font-semibold transition-all">
+            <i class="fa-solid fa-heart text-saffron-500 mr-1"></i> Favorites (<span id="favCount">0</span>)
+          </button>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <input type="text" id="gallerySearchInput" placeholder="Search gallery images..." class="w-full bg-slate-900/80 border border-gold-600/30 rounded-lg px-3 py-1.5 text-xs text-gold-300 placeholder-slate-500 focus:outline-none focus:border-gold-400 font-cinzel">
+          <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-xs text-slate-500"></i>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
+        <!-- 41 Images dynamically populated via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION: AUDIO & SACRED CHANTS PLAYER -->
+    <section id="chants" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Nāda Brahma — Cosmic Sound</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text" data-i18n="audio_header">Sacred Chants & Stotrams</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-2xl mx-auto mt-2">Listen to high-vibrational Vedic chants, mantric incantations, and watch embedded YouTube videos with original fallback links.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Procedural Sound Generators (Web Audio API) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+        <div class="glass-card rounded-xl p-4 border border-gold-500/30 flex items-center justify-between">
+          <div>
+            <h4 class="font-cinzel font-bold text-sm text-gold-400">🕉️ 432Hz Om Binaural Hum</h4>
+            <p class="text-[11px] text-slate-400">Pure cosmic frequency for deep meditation</p>
+          </div>
+          <button id="genOmBtn" class="w-10 h-10 rounded-full bg-saffron-600 hover:bg-saffron-500 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-play text-xs"></i>
+          </button>
+        </div>
+
+        <div class="glass-card rounded-xl p-4 border border-gold-500/30 flex items-center justify-between">
+          <div>
+            <h4 class="font-cinzel font-bold text-sm text-gold-400">🔔 Sacred Temple Bell Chime</h4>
+            <p class="text-[11px] text-slate-400">Harmonic bell resonance to clear energy</p>
+          </div>
+          <button id="genBellBtn" class="w-10 h-10 rounded-full bg-gold-600 hover:bg-gold-500 text-slate-950 flex items-center justify-center font-bold transition-colors">
+            <i class="fa-solid fa-bell text-xs"></i>
+          </button>
+        </div>
+
+        <div class="glass-card rounded-xl p-4 border border-gold-500/30 flex items-center justify-between">
+          <div>
+            <h4 class="font-cinzel font-bold text-sm text-gold-400">🪕 Tanpura Cosmic Drone</h4>
+            <p class="text-[11px] text-slate-400">Vedic Indian string drone simulator</p>
+          </div>
+          <button id="genTanpuraBtn" class="w-10 h-10 rounded-full bg-saffron-700 hover:bg-saffron-600 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-play text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chants Playlist Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="chantsGrid">
+        <!-- Chants populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION: INTERACTIVE MANDALA STUDIO & SRI YANTRA -->
+    <section id="geometry" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Sacred Geometry Engine</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text">Sri Yantra & Mandala Studio</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Experience 3D interactive Sri Yantra math geometry and create symmetrical spiritual mandalas with real-time export.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- SRI YANTRA CANVAS VISUALIZER -->
+        <div class="glass-card rounded-2xl p-6 border border-gold-600/30 flex flex-col items-center">
+          <div class="flex items-center justify-between w-full mb-4">
+            <h3 class="font-cinzel font-bold text-base text-gold-400">📐 Sri Yantra Cosmic Matrix</h3>
+            <span class="text-[11px] text-slate-400 font-mono">9 Interlocking Triangles</span>
+          </div>
+          
+          <div class="relative w-full aspect-square max-w-[380px] flex items-center justify-center bg-slate-950/80 rounded-xl overflow-hidden border border-gold-600/20 mb-4 shadow-inner">
+            <canvas id="sriYantraCanvas" width="380" height="380" class="w-full h-full cursor-pointer"></canvas>
+          </div>
+
+          <div class="w-full space-y-3 font-cinzel text-xs">
+            <div class="flex items-center justify-between">
+              <label class="text-slate-300">Rotation Speed:</label>
+              <input type="range" id="sriSpeedSlider" min="0" max="0.05" step="0.002" value="0.008" class="accent-gold-500">
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="text-slate-300">Glow Intensity:</label>
+              <input type="range" id="sriGlowSlider" min="5" max="30" value="15" class="accent-saffron-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MANDALA STUDIO CANVAS -->
+        <div class="glass-card rounded-2xl p-6 border border-saffron-600/30 flex flex-col items-center">
+          <div class="flex items-center justify-between w-full mb-4">
+            <h3 class="font-cinzel font-bold text-base text-saffron-400">🎨 Interactive Mandala Drawing Canvas</h3>
+            <button id="clearMandalaBtn" class="text-xs px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-red-400">Clear Canvas</button>
+          </div>
+
+          <div class="relative w-full aspect-square max-w-[380px] bg-slate-950/90 rounded-xl overflow-hidden border border-saffron-600/30 mb-4 shadow-inner">
+            <canvas id="mandalaCanvas" width="380" height="380" class="w-full h-full cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Mandala Drawing Controls -->
+          <div class="w-full grid grid-cols-2 gap-3 text-xs font-cinzel">
+            <div>
+              <label class="block text-slate-300 mb-1">Symmetry Fold:</label>
+              <select id="mandalaSymmetrySelect" class="w-full bg-slate-900 border border-gold-600/30 rounded p-1 text-gold-400">
+                <option value="6">6-Fold Symmetry</option>
+                <option value="8" selected>8-Fold Symmetry</option>
+                <option value="12">12-Fold Symmetry</option>
+                <option value="16">16-Fold Symmetry</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-300 mb-1">Color Palette:</label>
+              <input type="color" id="mandalaColorPicker" value="#ffd700" class="w-full h-7 bg-slate-900 rounded cursor-pointer border-0">
+            </div>
+            <div class="col-span-2 flex items-center justify-between gap-2 mt-2">
+              <button id="downloadMandalaBtn" class="w-full py-2 rounded-lg bg-gradient-to-r from-saffron-600 to-gold-600 text-slate-950 font-bold uppercase tracking-wider hover:opacity-90">
+                <i class="fa-solid fa-download mr-1"></i> Download PNG
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: COSMIC TIME, YUGAS & PHILOSOPHY -->
+    <section id="cosmology" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Kāla & Darshana</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text">Cosmology & Philosophy</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Understand the cycles of time (Kālachakra) and the Shad-Darshanas (Six Astika Schools of Hindu Philosophy).</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Four Yugas Comparative Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        
+        <!-- Satya Yuga -->
+        <div class="glass-card rounded-xl p-5 border border-gold-500/40 relative overflow-hidden">
+          <div class="text-saffron-500 text-xs font-bold uppercase tracking-widest mb-1">1st Era — Golden Age</div>
+          <h3 class="font-cinzel font-bold text-xl text-gold-300 mb-2">Satya Yuga</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 font-light">
+            <li>⏳ <strong>Duration:</strong> 1,728,000 Years</li>
+            <li>⚖️ <strong>Dharma Legs:</strong> 4/4 (100% Truth)</li>
+            <li>🕊️ <strong>Virtue:</strong> Asceticism & Truthfulness</li>
+            <li>✨ <strong>Lifespan:</strong> ~100,000 Years</li>
+          </ul>
+        </div>
+
+        <!-- Treta Yuga -->
+        <div class="glass-card rounded-xl p-5 border border-gold-500/30 relative overflow-hidden">
+          <div class="text-saffron-500 text-xs font-bold uppercase tracking-widest mb-1">2nd Era — Silver Age</div>
+          <h3 class="font-cinzel font-bold text-xl text-gold-300 mb-2">Treta Yuga</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 font-light">
+            <li>⏳ <strong>Duration:</strong> 1,296,000 Years</li>
+            <li>⚖️ <strong>Dharma Legs:</strong> 3/4 (75% Truth)</li>
+            <li>🏹 <strong>Avatar:</strong> Lord Rama</li>
+            <li>✨ <strong>Lifespan:</strong> ~10,000 Years</li>
+          </ul>
+        </div>
+
+        <!-- Dvapara Yuga -->
+        <div class="glass-card rounded-xl p-5 border border-gold-500/30 relative overflow-hidden">
+          <div class="text-saffron-500 text-xs font-bold uppercase tracking-widest mb-1">3rd Era — Bronze Age</div>
+          <h3 class="font-cinzel font-bold text-xl text-gold-300 mb-2">Dvapara Yuga</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 font-light">
+            <li>⏳ <strong>Duration:</strong> 864,000 Years</li>
+            <li>⚖️ <strong>Dharma Legs:</strong> 2/4 (50% Truth)</li>
+            <li>🪈 <strong>Avatar:</strong> Lord Krishna</li>
+            <li>✨ <strong>Lifespan:</strong> ~1,000 Years</li>
+          </ul>
+        </div>
+
+        <!-- Kali Yuga -->
+        <div class="glass-card rounded-xl p-5 border border-saffron-500/60 relative overflow-hidden bg-saffron-950/20">
+          <div class="text-saffron-400 text-xs font-bold uppercase tracking-widest mb-1">4th Era — Current Age</div>
+          <h3 class="font-cinzel font-bold text-xl text-saffron-400 mb-2">Kali Yuga</h3>
+          <ul class="text-xs text-slate-300 space-y-1.5 font-light">
+            <li>⏳ <strong>Duration:</strong> 432,000 Years</li>
+            <li>⚖️ <strong>Dharma Legs:</strong> 1/4 (25% Truth)</li>
+            <li>⚔️ <strong>Primary Sadhana:</strong> Nāma Sankīrtana</li>
+            <li>✨ <strong>Lifespan:</strong> ~100 Years</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Shad-Darshana (Six Schools of Philosophy) Grid -->
+      <h3 class="font-cinzel font-bold text-xl text-gold-400 text-center mb-6">The Shad-Darshana (Six Astika Schools)</h3>
+      <div id="darshanaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION: GUIDED MEDITATION & PRANAYAMA BREATHING -->
+    <section id="meditation" class="py-16 px-4 max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Yoga & Dhyāna</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text" data-i18n="meditation_header">Pranayama & Breathing Studio</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Harmonize your Prāna (life force) with box breathing (Sama Vṛtti) and soothing 432Hz ambient drone sounds.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 border border-gold-600/30 flex flex-col items-center shadow-2xl relative overflow-hidden">
+        
+        <!-- Breathing Visualizer Circle -->
+        <div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center my-6">
+          <!-- Outer Pulsating Rings -->
+          <div id="breatheOuterRing" class="absolute inset-0 rounded-full border-2 border-gold-500/30 transition-all duration-1000"></div>
+          <div id="breatheCircle" class="w-48 h-48 md:w-56 md:h-56 rounded-full bg-gradient-to-tr from-saffron-600/40 to-gold-500/30 border border-gold-400 flex flex-col items-center justify-center text-center p-4 transition-transform duration-1000 shadow-[0_0_30px_rgba(255,215,0,0.3)]">
+            <span id="breathePhaseText" class="font-cinzel font-bold text-xl md:text-2xl text-gold-300 uppercase tracking-wider">Ready</span>
+            <span id="breatheTimerText" class="font-mono text-xs text-slate-300 mt-1">Click Start</span>
+          </div>
+        </div>
+
+        <!-- Breathing Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
+          <button id="startBreatheBtn" class="px-8 py-3 rounded-full bg-gradient-to-r from-saffron-600 to-gold-600 text-slate-950 font-cinzel font-bold uppercase tracking-wider shadow-lg hover:scale-105 transition-all">
+            Start Breathing
+          </button>
+          <button id="stopBreatheBtn" class="px-6 py-3 rounded-full glass-card border border-slate-700 text-slate-300 hover:text-white font-cinzel font-semibold text-xs uppercase">
+            Stop
+          </button>
+        </div>
+
+        <!-- Technique Selector -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-xl text-xs font-cinzel">
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-gold-600/30 flex items-center justify-between">
+            <span class="text-slate-300">Technique:</span>
+            <select id="breatheTechniqueSelect" class="bg-slate-950 text-gold-400 border border-gold-600/30 rounded px-2 py-1">
+              <option value="box">Sama Vritti (Box 4-4-4-4)</option>
+              <option value="relax">Deep Relax (4-7-8)</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-gold-600/30 flex items-center justify-between">
+            <span class="text-slate-300">Ambient Drone:</span>
+            <select id="breatheDroneSelect" class="bg-slate-950 text-gold-400 border border-gold-600/30 rounded px-2 py-1">
+              <option value="432">432Hz Om Drone</option>
+              <option value="bell">Chime Bell Phase</option>
+              <option value="none">Mute Ambient</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: FESTIVALS & PANCHANG CALENDAR -->
+    <section id="festivals" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Sacred Tithis & Timeless Celebrations</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text">Festivals & Panchang Calendar</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Discover major Hindu festivals, lunar tithis, ritual significance, and countdown to upcoming celebrations.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Upcoming Festival Highlight Card -->
+      <div class="glass-card rounded-2xl p-6 md:p-8 border border-saffron-600/40 mb-10 flex flex-col md:flex-row items-center justify-between shadow-xl">
+        <div class="space-y-2 mb-4 md:mb-0">
+          <span class="text-[11px] font-cinzel font-bold text-saffron-400 uppercase tracking-widest">Next Major Festival Highlight</span>
+          <h3 class="font-cinzelDeco font-bold text-2xl md:text-3xl text-gold-300" id="nextFestTitle">Maha Shivaratri</h3>
+          <p class="text-xs text-slate-300 max-w-lg" id="nextFestDesc">The Great Night of Lord Shiva, celebrating the cosmic dance of creation, preservation, and dissolution (Tāṇḍava).</p>
+        </div>
+        <div class="flex flex-col items-center bg-slate-950/80 px-6 py-4 rounded-xl border border-gold-600/30">
+          <span class="text-[10px] font-cinzel text-slate-400 uppercase mb-1">Countdown Timer</span>
+          <div class="font-mono text-xl md:text-2xl font-bold text-gold-400" id="festCountdownText">00d : 00h : 00m : 00s</div>
+        </div>
+      </div>
+
+      <!-- Festivals Grid -->
+      <div id="festivalsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION: INTERACTIVE DHARMA QUIZ & WISDOM TEST -->
+    <section id="quiz" class="py-16 px-4 max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-cinzel text-saffron-500 uppercase tracking-widest font-semibold block mb-1">Test Your Sanatana Knowledge</span>
+        <h2 class="font-cinzelDeco font-bold text-2xl md:text-4xl gold-gradient-text">Dharma Wisdom Quiz</h2>
+        <p class="text-xs md:text-sm text-slate-400 max-w-xl mx-auto mt-2">Answer deep questions on Vedic philosophy, scriptures, and epics to earn a Vedic Knowledge Certificate.</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <div id="quizContainer" class="glass-card rounded-2xl p-6 md:p-8 border border-gold-600/30 shadow-2xl">
+        <!-- Dynamic Quiz UI rendered via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING AUDIO PLAYER WIDGET (PERSISTENT BOTTOM PLAYER) -->
+  <div id="floatingAudioPlayer" class="fixed bottom-4 right-4 z-50 glass-card rounded-2xl p-3 border border-gold-500/50 shadow-2xl flex items-center space-x-3 max-w-md w-full sm:w-auto transition-all duration-300 hidden">
+    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-saffron-600 to-gold-500 flex items-center justify-center text-slate-950 font-bold text-lg flex-shrink-0 shadow">
+      <i class="fa-solid fa-om" id="floatingPlayerIcon"></i>
+    </div>
+    <div class="flex-grow min-w-0 pr-2">
+      <h5 id="floatTrackTitle" class="font-cinzel font-bold text-xs text-gold-400 truncate">Hanuman Chalisa</h5>
+      <p id="floatTrackSubtitle" class="text-[10px] text-slate-400 truncate">T-Series Bhakti Sagar</p>
+      <!-- Audio Progress Bar -->
+      <div class="w-full h-1 bg-slate-800 rounded-full mt-1.5 overflow-hidden cursor-pointer" id="floatProgressBg">
+        <div id="floatProgressBar" class="h-full bg-saffron-500 w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <button id="floatPrevBtn" class="text-slate-400 hover:text-gold-400 text-xs p-1"><i class="fa-solid fa-backward-step"></i></button>
+      <button id="floatPlayBtn" class="w-8 h-8 rounded-full bg-gold-500 hover:bg-gold-400 text-slate-950 flex items-center justify-center font-bold text-xs transition-colors">
+        <i class="fa-solid fa-play" id="floatPlayIcon"></i>
+      </button>
+      <button id="floatNextBtn" class="text-slate-400 hover:text-gold-400 text-xs p-1"><i class="fa-solid fa-forward-step"></i></button>
+      <button id="floatCloseBtn" class="text-slate-500 hover:text-red-400 text-xs p-1 ml-1"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <!-- EMBEDDED YOUTUBE VIDEO PLAYER MODAL -->
+  <div id="videoModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="glass-card rounded-2xl max-w-4xl w-full p-4 md:p-6 border border-gold-600/40 shadow-2xl flex flex-col space-y-4">
+      <div class="flex items-center justify-between border-b border-gold-600/20 pb-3">
+        <h3 id="videoModalTitle" class="font-cinzel font-bold text-base md:text-lg text-gold-300 flex items-center">
+          <i class="fa-solid fa-circle-play text-saffron-500 mr-2"></i> Sacred Video Player
+        </h3>
+        <button id="closeVideoModalBtn" class="text-slate-400 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Responsive 16:9 Aspect Ratio Container -->
+      <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-gold-600/30 shadow-inner">
+        <iframe id="videoModalIframe" class="w-full h-full border-0" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <!-- Video Info & YouTube Fallback Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-cinzel pt-1">
+        <div id="videoModalSubtext" class="text-slate-400 text-center sm:text-left">
+          YouTube Legitimate Embed Player
+        </div>
+        <a id="videoModalFallbackBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-saffron-600 hover:bg-saffron-500 text-white font-bold transition-colors flex items-center space-x-2">
+          <i class="fa-brands fa-youtube text-base"></i>
+          <span>OPEN ON YOUTUBE</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="galleryLightbox" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-4 hidden select-none">
+    <!-- Lightbox Header -->
+    <div class="w-full max-w-5xl flex items-center justify-between py-2 border-b border-gold-600/30 text-gold-400 font-cinzel text-xs md:text-sm">
+      <div class="flex items-center space-x-3">
+        <span class="font-bold text-saffron-500">🌺 Divine Darshan</span>
+        <span id="lightboxCounter" class="text-slate-400 font-mono">Image 1 / 41</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="lightboxFavBtn" class="hover:text-saffron-500 transition-colors p-1" title="Toggle Favorite">
+          <i class="fa-regular fa-heart text-lg" id="lightboxFavIcon"></i>
+        </button>
+        <button id="lightboxZoomBtn" class="hover:text-gold-300 transition-colors p-1" title="Toggle Zoom">
+          <i class="fa-solid fa-magnifying-glass-plus text-lg" id="lightboxZoomIcon"></i>
+        </button>
+        <button id="lightboxCloseBtn" class="hover:text-red-400 transition-colors p-1 text-xl" title="Close (Esc)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lightbox Main Image Area -->
+    <div class="relative flex-grow w-full max-w-5xl flex items-center justify-center my-4 overflow-hidden">
+      <button id="lightboxPrevBtn" class="absolute left-2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/80 border border-gold-600/40 text-gold-400 hover:bg-gold-500 hover:text-slate-950 flex items-center justify-center text-lg transition-all shadow-lg" title="Previous (Left Arrow)">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      
+      <div id="lightboxImgContainer" class="max-h-[75vh] max-w-full flex items-center justify-center transition-transform duration-300">
+        <img id="lightboxImg" src="" alt="Divine Gallery Image" class="max-h-[75vh] max-w-full object-contain rounded-xl border border-gold-600/30 shadow-2xl transition-all duration-300">
+      </div>
+
+      <button id="lightboxNextBtn" class="absolute right-2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/80 border border-gold-600/40 text-gold-400 hover:bg-gold-500 hover:text-slate-950 flex items-center justify-center text-lg transition-all shadow-lg" title="Next (Right Arrow)">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Lightbox Footer Caption -->
+    <div class="w-full max-w-5xl py-2 text-center text-xs text-slate-400 font-cinzel">
+      <span id="lightboxCaption">Sacred Divine Image</span>
+    </div>
+  </div>
+
+  <!-- HIDDEN YOUTUBE IFRAME FOR AUDIO STREAMS -->
+  <div class="hidden" id="youtubePlayerContainer">
+    <div id="ytIframeBridge"></div>
+  </div>
+
+  <!-- BOOKMARKS MODAL -->
+  <div id="bookmarksModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 border border-gold-600/40 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-gold-600/20 mb-4">
+        <h3 class="font-cinzel font-bold text-lg text-gold-400"><i class="fa-solid fa-bookmark mr-2 text-saffron-500"></i> Saved Spiritual Bookmarks</h3>
+        <button id="closeBookmarksBtn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="bookmarksList" class="max-h-80 overflow-y-auto space-y-3 font-sans text-xs">
+        <!-- Bookmarks populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="searchModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-start justify-center pt-20 p-4 hidden">
+    <div class="glass-card rounded-2xl max-w-2xl w-full p-6 border border-gold-600/40 shadow-2xl">
+      <div class="flex items-center space-x-3 pb-3 border-b border-gold-600/20 mb-4">
+        <i class="fa-solid fa-magnifying-glass text-gold-400"></i>
+        <input type="text" id="globalSearchInput" placeholder="Search scriptures, deities, mantras, gallery, festivals..." class="w-full bg-transparent border-none text-gold-300 placeholder-slate-500 focus:outline-none text-sm md:text-base font-cinzel">
+        <button id="closeSearchBtn" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="searchResultsList" class="max-h-96 overflow-y-auto space-y-2 font-sans text-xs">
+        <!-- Results rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="glass-card border-t border-gold-600/30 py-12 px-4 mt-20 z-10 relative">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <div class="flex items-center justify-center md:justify-start space-x-2 mb-2">
+          <span class="text-2xl font-devanagari text-saffron-500 font-bold">ॐ</span>
+          <span class="font-cinzelDeco font-bold text-lg gold-gradient-text">SANATANA DHARMA</span>
+        </div>
+        <p class="font-devanagari text-xs text-gold-400">"धर्मो रक्षति रक्षितः" — Dharma protects those who protect it.</p>
+        <p class="text-[11px] text-slate-400 mt-1">Loka Samasta Sukhino Bhavantu (May all beings everywhere be happy and free).</p>
+      </div>
+      <div class="font-cinzel text-xs text-slate-400 space-y-1">
+        <p>© 2026 SANATANA — The Living Dharma. Dedicated to Rakesh Goyal Ji & SHAURYA.</p>
+        <p class="text-[10px] text-slate-500">All sacred texts & audio/video recordings referenced with devotional respect.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- JAVASCRIPT APP LOGIC -->
+  <script>
+    /* ==========================================================================
+       1. APP STATE & INTERNATIONALIZATION DATA
+       ========================================================================== */
+    const AppState = {
+      theme: localStorage.getItem('sanatana_theme') || 'dark',
+      lang: localStorage.getItem('sanatana_lang') || 'en',
+      bookmarks: JSON.parse(localStorage.getItem('sanatana_bookmarks') || '[]'),
+      galleryFavs: JSON.parse(localStorage.getItem('sanatana_gallery_favs') || '[]'),
+      currentTrackIndex: null,
+      isPlaying: false,
+      isLoop108: false,
+      audioCtx: null,
+      ytPlayer: null,
+      ytReady: false,
+      activeLightboxIndex: 0,
+      isZoomed: false
+    };
+
+    const i18n = {
+      en: {
+        nav_scriptures: "Scriptures",
+        nav_deities: "Pantheon",
+        nav_audio: "Sacred Chants",
+        nav_mandala: "Mandala Studio",
+        nav_yugas: "Yugas & Time",
+        nav_meditation: "Meditation",
+        nav_festivals: "Festivals",
+        nav_quiz: "Wisdom Test",
+        hero_title: "SANATANA DHARMA — THE LIVING TRUTH",
+        hero_desc: "Explore the uncreated, timeless wisdom of Vedic civilization. Journey through sacred scriptures, 3D Sri Yantra geometry, divine chants, cosmic yuga timelines, and pranayama meditation.",
+        yuga_timer_title: "Live Cosmic Era Clock — Kali Yuga",
+        scriptures_header: "Sacred Scriptures Vault",
+        deities_header: "The Vedic Pantheon",
+        audio_header: "Sacred Chants & Stotrams",
+        meditation_header: "Pranayama & Breathing Studio"
+      },
+      hi: {
+        nav_scriptures: "धर्मग्रंथ",
+        nav_deities: "देव-परंपरा",
+        nav_audio: "पवित्र मंत्र",
+        nav_mandala: "मण्डल कला",
+        nav_yugas: "युग चक्र",
+        nav_meditation: "प्राणायाम",
+        nav_festivals: "पर्व तिथि",
+        nav_quiz: "ज्ञान परीक्षा",
+        hero_title: "सनातन धर्म — शाश्वत सत्य",
+        hero_desc: "वैदिक सभ्यता के अकृत्रिम, सनातन ज्ञान का अन्वेषण करें। श्री यन्त्र, स्तोत्र पाठ, युग चक्र तथा ध्यान का अनुभव करें।",
+        yuga_timer_title: "सजीव कल्प काल गणना — कलि युग",
+        scriptures_header: "वेद-वेदांत ज्ञान कोष",
+        deities_header: "सनातन देव मण्डल",
+        audio_header: "पवित्र मंत्र एवं स्तोत्र",
+        meditation_header: "प्राणायाम एवं ध्यान साधना"
+      },
+      sa: {
+        nav_scriptures: "शास्त्राणि",
+        nav_deities: "देवताः",
+        nav_audio: "मंत्रस्तोत्राणि",
+        nav_mandala: "मण्डलम्",
+        nav_yugas: "युगचक्रम्",
+        nav_meditation: "ध्यानम्",
+        nav_festivals: "उत्सवाः",
+        nav_quiz: "ज्ञानपरीक्षा",
+        hero_title: "सनातनधर्मः — नित्यं सत्यम्",
+        hero_desc: "वैदिकसंस्कृतेः अनादिसत्यस्य ज्ञानम्। शास्त्राणि, श्रीमद्भगवद्गीता, स्तोत्राणि च अवगच्छन्तु।",
+        yuga_timer_title: "कालचक्र गणना — कलि युगम्",
+        scriptures_header: "सकल शास्त्र संग्रहः",
+        deities_header: "दिव्य देवमण्डलम्",
+        audio_header: "वैदिक मंत्र स्तोत्रम्",
+        meditation_header: "प्राणायाम साधना"
+      }
+    };
+
+    /* ==========================================================================
+       2. SACRED DATASETS (SCRIPTURES, DEITIES, CHANTS, FESTIVALS, QUIZ)
+       ========================================================================== */
+    const ScripturesData = {
+      gita: [
+        { ch: 1, title: "Arjuna Viṣāda Yoga", verses: "47 Verses", desc: "Arjuna's distress on the battlefield of Kurukshetra upon seeing kin." },
+        { ch: 2, title: "Sāṅkhya Yoga", verses: "72 Verses", desc: "The immortality of the Soul (Atman) and Karma Yoga foundation." },
+        { ch: 3, title: "Karma Yoga", verses: "43 Verses", desc: "The path of selfless action without attachment to outcomes." },
+        { ch: 4, title: "Jñāna Karma Sannyāsa Yoga", verses: "42 Verses", desc: "Sacred knowledge of divine incarnations and wisdom sacrifices." },
+        { ch: 9, title: "Rāja Vidyā Rāja Guhya Yoga", verses: "34 Verses", desc: "The sovereign science and royal secret of devotion to Brahman." },
+        { ch: 11, title: "Viśvarūpa Darśana Yoga", verses: "55 Verses", desc: "The awe-inspiring revelation of Lord Krishna's Universal Cosmic Form." },
+        { ch: 12, title: "Bhakti Yoga", verses: "20 Verses", desc: "The glorious path of pure unexcelled loving devotion." },
+        { ch: 18, title: "Mokṣa Sannyāsa Yoga", verses: "78 Verses", desc: "The ultimate perfection of renunciation and liberation." }
+      ],
+      vedas: [
+        { name: "Rigveda", hymns: "10,552 Verses (1,028 Suktas)", desc: "The oldest scripture of mankind containing hymns to Cosmic Powers (Agni, Indra, Soma, Varuna) and the Gayatri Mantra." },
+        { name: "Samaveda", hymns: "1,875 Verses", desc: "The Veda of sacred melodies and musical chants, forming the root of Indian Classical Music." },
+        { name: "Yajurveda", hymns: "1,975 Verses (Shukla & Krishna)", desc: "The sacrificial formula and ritual procedure manual for Vedic Yajnas." },
+        { name: "Atharvaveda", hymns: "5,977 Verses", desc: "Practical wisdom covering medicine (Ayurveda), governance, householder duties, and protective hymns." }
+      ],
+      upanishads: [
+        { name: "Isha Upanishad", text: "All this is enveloped by the Lord. Enjoy through detachment." },
+        { name: "Kena Upanishad", text: "By whom willed does the mind fly? Brahman is the power behind senses." },
+        { name: "Katha Upanishad", text: "Nachiketa's dialogue with Yamaraja regarding secret of death and Atman." },
+        { name: "Mandukya Upanishad", text: "Analysis of Om and 4 states of consciousness (A-U-M & Turiya)." },
+        { name: "Chandogya Upanishad", text: "Contains Mahavakya: 'Tat Tvam Asi' (That Thou Art)." },
+        { name: "Brihadaranyaka Upanishad", text: "Contains Mahavakya: 'Aham Brahmasmi' (I am Brahman)." }
+      ],
+      puranas: [
+        { name: "Vaishnava Puranas", list: "Vishnu, Bhagavata (Srimad Bhagavatam), Garuda, Padma, Narada, Varaha." },
+        { name: "Shaiva Puranas", list: "Shiva, Linga, Skanda, Agni, Vayu, Kurma, Matsya." },
+        { name: "Brahma Puranas", list: "Brahma, Brahmanda, Brahma Vaivarta, Markandeya (Chandi Path), Bhavishya." }
+      ],
+      epics: [
+        { title: "Valmiki Ramayana", kandas: "7 Kandas (Bala to Uttara Kanda)", desc: "The journey of Maryada Purushottama Lord Rama demonstrating perfect righteousness." },
+        { title: "Mahabharata", parvas: "18 Parvas (Adi to Svargarohana)", desc: "The colossal epic composed by Rishi Vyasa containing the Bhagavad Gita and Sanatsujatiya." }
+      ]
+    };
+
+    const DeitiesData = [
+      {
+        id: "shiva",
+        name: "Lord Shiva (Mahadeva)",
+        sa: "शिवः महादेवः",
+        cat: "trideva",
+        mantra: "Om Namah Shivaya",
+        icon: "🔱",
+        desc: "The Lord of Destruction & Cosmic Transformation. Associated with the Trishul, Crescent Moon, Damru, and Mount Kailash.",
+        attributes: ["Trishul (Trident)", "Third Eye of Wisdom", "Damru (Cosmic Drum)", "River Ganga in Jata"]
+      },
+      {
+        id: "vishnu",
+        name: "Lord Vishnu (Narayana)",
+        sa: "विष्णुः नारायणः",
+        cat: "trideva",
+        mantra: "Om Namo Bhagavate Vasudevaya",
+        icon: "🪷",
+        desc: "The Preserver and Sustainer of the Cosmos. Resting upon Sheshanaga in Kshirasagara with Lotus, Concha, Mace, and Sudarshana Chakra.",
+        attributes: ["Sudarshana Chakra", "Panchajanya Conch", "Kaumodaki Mace", "Garuda Mount"]
+      },
+      {
+        id: "brahma",
+        name: "Lord Brahma (Creator)",
+        sa: "ब्रह्मा",
+        cat: "trideva",
+        mantra: "Om Vedatmanaya Namah",
+        icon: "📜",
+        desc: "The Four-headed Creator God born from the Lotus of Lord Vishnu's navel, holding the Vedas and Akshamala.",
+        attributes: ["Four Vedas", "Kamandalu (Water pot)", "Hamsa (Swan)", "Lotus Throne"]
+      },
+      {
+        id: "durga",
+        name: "Maa Durga (Shakti)",
+        sa: "दुर्गा भवानी",
+        cat: "tridevi",
+        mantra: "Om Dum Durgayei Namah",
+        icon: "🦁",
+        desc: "The Supreme Invincible Mother Goddess riding a Lion, wielding weapons of all Gods to annihilate Mahishasura.",
+        attributes: ["Riding Lion/Tiger", "Ten Divine Arms", "Chandi Trishul", "Protection Mudra"]
+      },
+      {
+        id: "lakshmi",
+        name: "Maa Lakshmi (Shree)",
+        sa: "लक्ष्मीः",
+        cat: "tridevi",
+        mantra: "Om Shreem Hreem Kleem Maha-Lakshmyai Namah",
+        icon: "💰",
+        desc: "Goddess of Wealth, Prosperity, Auspiciousness, and Abundance, seated upon a Pink Lotus.",
+        attributes: ["Gold Coin Stream", "Pink Lotus", "Gaja Lakshmi Elephants", "Abhaya Mudra"]
+      },
+      {
+        id: "saraswati",
+        name: "Maa Saraswati",
+        sa: "सरस्वती",
+        cat: "tridevi",
+        mantra: "Om Aim Saraswatyai Namah",
+        icon: "🪕",
+        desc: "Goddess of Knowledge, Music, Speech, Arts, and Wisdom, playing the Veena clad in pure white.",
+        attributes: ["Veena Instrument", "Sacred Manuscripts", "White Swan (Hamsa)", "Pure White Sari"]
+      },
+      {
+        id: "ganesha",
+        name: "Lord Ganesha",
+        sa: "गणेशः",
+        cat: "avataras",
+        mantra: "Om Gan Ganapataye Namah",
+        icon: "🐘",
+        desc: "The Elephant-headed Remover of Obstacles (Vighnaharta) and patron of beginnings, intellect, and wisdom.",
+        attributes: ["Single Tusk (Ekadanta)", "Modaka Sweet", "Mooshaka (Mouse)", "Pasha & Ankusha"]
+      },
+      {
+        id: "hanuman",
+        name: "Lord Hanuman",
+        sa: "हनुमान्",
+        cat: "avataras",
+        mantra: "Om Hanumate Namah",
+        icon: "🐒",
+        desc: "The embodiment of supreme devotion, strength, celibacy, and loyalty to Lord Rama.",
+        attributes: ["Gada (Mace)", "Sanjeevani Mountain", "Glowing Vermilion", "Vajra Body"]
+      },
+      {
+        id: "krishna",
+        name: "Lord Krishna",
+        sa: "श्रीकृष्णः",
+        cat: "avataras",
+        mantra: "Hare Krishna Hare Rama",
+        icon: "🪈",
+        desc: "The 8th Avatar of Lord Vishnu, teacher of the Bhagavad Gita, player of the Divine Flute in Vrindavan.",
+        attributes: ["Bansi (Flute)", "Peacock Feather", "Kaustubha Gem", "Butter & Cows"]
+      }
+    ];
+
+    // ALL 11 EXACT YOUTUBE VIDEOS WITH LEGITIMATE EMBED ID AND ORIGINAL FALLBACK URLS
+    const ChantsData = [
+      { id: "radhe_barsane", title: "Barsane Wali Radha", artist: "Vipul Music", ytId: "4rURry0UFB8", origUrl: "https://m.youtube.com/watch?v=4rURry0UFB8", duration: "44:54" },
+      { id: "hanuman_chalisa", title: "Hanuman Chalisa", artist: "T-Series Bhakti Sagar", ytId: "AETFvQonfV8", origUrl: "https://m.youtube.com/watch?v=AETFvQonfV8", duration: "09:42" },
+      { id: "mahamrityunjaya", title: "Mahamrityunjaya Mantra — Shiva", artist: "T-Series Bhakti Sagar", ytId: "adyjwFgXRNY", origUrl: "https://m.youtube.com/watch?v=adyjwFgXRNY", duration: "43:50" },
+      { id: "om_namah_shivaya", title: "Om Namah Shivaya", artist: "T-Series Bhakti Sagar", ytId: "3FcBh45t9Vs", origUrl: "https://m.youtube.com/watch?v=3FcBh45t9Vs", duration: "47:29" },
+      { id: "gayatri_mantra", title: "Gayatri Mantra", artist: "T-Series Bhakti Sagar", ytId: "nwRoHC83wx0", origUrl: "https://m.youtube.com/watch?v=nwRoHC83wx0", duration: "25:18" },
+      { id: "ganesh_mantra", title: "Om Gan Ganapataye Namah", artist: "T-Series Bhakti Sagar", ytId: "On8RhqLwLvw", origUrl: "https://m.youtube.com/watch?v=On8RhqLwLvw", duration: "05:40" },
+      { id: "durga_chalisa", title: "Durga Chalisa", artist: "T-Series Bhakti Sagar", ytId: "AXvmt88JLWg", origUrl: "https://m.youtube.com/watch?v=AXvmt88JLWg", duration: "08:24" },
+      { id: "om_jai_jagdish", title: "Om Jai Jagdish Hare", artist: "T-Series Bhakti Sagar", ytId: "3ucCEjXS9n8", origUrl: "https://m.youtube.com/watch?v=3ucCEjXS9n8", duration: "05:32" },
+      { id: "lakshmi_mantra", title: "Lakshmi Mantra", artist: "Spiritual Mantra", ytId: "gQFWpI45GXQ", origUrl: "https://m.youtube.com/watch?v=gQFWpI45GXQ", duration: "15:00" },
+      { id: "hare_krishna", title: "Hare Krishna", artist: "Spiritual Mantra", ytId: "Zdcth9NndEA", origUrl: "https://m.youtube.com/watch?v=Zdcth9NndEA", duration: "47:05" },
+      { id: "ram_bhajans", title: "Shri Ram Bhajan", artist: "PMC Bhajan", ytId: "xNQvDq4WdtU", origUrl: "https://m.youtube.com/watch?v=xNQvDq4WdtU", duration: "64:04" }
+    ];
+
+    // GALLERY IMAGES DATA (EXACT 41 FILENAMES)
+    const GalleryImages = Array.from({ length: 41 }, (_, i) => ({
+      id: i + 1,
+      src: `./${i + 1}.jpeg`,
+      title: `Divine Sacred Artwork ${i + 1}`,
+      alt: `Sanatana Heritage Image ${i + 1}`
+    }));
+
+    const FestivalsData = [
+      { name: "Maha Shivaratri", tithi: "Phalguna Krishna Chaturdashi", deity: "Lord Shiva", desc: "Night of vigil, fasting, and Mahadev's cosmic Tandava dance." },
+      { name: "Holi (Vasantotsav)", tithi: "Phalguna Purnima", deity: "Radha-Krishna & Prahlada", desc: "Festival of colors celebrating divine love and victory over Holika." },
+      { name: "Rama Navami", tithi: "Chaitra Shukla Navami", deity: "Lord Rama", desc: "Birth celebration of Maryada Purushottama Shri Ram." },
+      { name: "Hanuman Jayanti", tithi: "Chaitra Purnima", deity: "Lord Hanuman", desc: "Birth anniversary of Lord Hanuman, embodiment of Bhakti." },
+      { name: "Krishna Janmashtami", tithi: "Bhadrapada Krishna Ashtami", deity: "Lord Krishna", desc: "Midnight birth of Lord Krishna in Mathura with Dahi Handi." },
+      { name: "Ganesh Chaturthi", tithi: "Bhadrapada Shukla Chaturthi", deity: "Lord Ganesha", desc: "10-day festival honoring Ganesha's descent to Earth." },
+      { name: "Sharad Navratri", tithi: "Ashvin Shukla Pratipada-Navami", deity: "Maa Durga", desc: "9 nights honoring the 9 forms of Navadurga." },
+      { name: "Diwali (Deepavali)", tithi: "Kartika Amavasya", deity: "Maa Lakshmi & Lord Rama", desc: "Festival of lights marking Shri Ram's return to Ayodhya." }
+    ];
+
+    const DarshanaData = [
+      { name: "Nyaya", founder: "Rishi Gautama", focus: "Epistemology, Logic, 16 Padarthas, Logical Reasoning." },
+      { name: "Vaisheshika", founder: "Rishi Kanada", focus: "Atomic theory, metaphysics, 7 categories of reality." },
+      { name: "Samkhya", founder: "Rishi Kapila", focus: "Dualistic cosmology of Purusha (Consciousness) & Prakriti (Matter)." },
+      { name: "Yoga", founder: "Maharishi Patanjali", focus: "Ashtanga Yoga (8 Limbs) for quietening mind modifications." },
+      { name: "Mimamsa", founder: "Rishi Jaimini", focus: "Vedic ritual hermeneutics, Dharma karma theory." },
+      { name: "Vedanta", founder: "Rishi Badarayana", focus: "Non-dualism (Advaita/Vishishtadvaita/Dvaita) of Upanishads." }
+    ];
+
+    const QuizQuestions = [
+      { q: "What is the total duration of a single Mahayuga (all 4 Yugas combined)?", options: ["432,000 years", "1,296,000 years", "4,320,000 years", "43,200,000 years"], correct: 2, exp: "A Mahayuga lasts 4.32 million solar years (Satya: 1.728M + Treta: 1.296M + Dvapara: 864k + Kali: 432k)." },
+      { q: "Which Mahavakya from Brihadaranyaka Upanishad translates to 'I am Brahman'?", options: ["Tat Tvam Asi", "Aham Brahmasmi", "Ayam Atma Brahma", "Prajnanam Brahma"], correct: 1, exp: "Aham Brahmasmi (अहं ब्रह्मास्मि) is the great Upanishadic statement of non-dual self-realization." },
+      { q: "How many verses are contained in the Bhagavad Gita across its 18 chapters?", options: ["500 Verses", "700 Verses", "1,000 Verses", "108 Verses"], correct: 1, exp: "The Bhagavad Gita contains exactly 700 verses in the Bhishma Parva of the Mahabharata." },
+      { q: "Who composed the original Sanskrit Valmiki Ramayana?", options: ["Rishi Vyasa", "Maharishi Valmiki", "Tulsidas", "Sage Agastya"], correct: 1, exp: "Maharishi Valmiki, known as the Adi Kavi (First Poet), composed the Sanskrit Ramayana." },
+      { q: "What frequency is widely revered in Vedic acoustics for the cosmic Om hum?", options: ["528Hz", "432Hz", "108Hz", "888Hz"], correct: 1, exp: "432Hz tuning is mathematically consistent with natural cosmic harmonics and Vedic acoustics." }
+    ];
+
+    /* ==========================================================================
+       3. CORE ENGINE FUNCTIONS (UI, AUDIO, CANVAS, EVENT HANDLERS)
+       ========================================================================== */
+    
+    // Theme Toggle Handler
+    function initTheme() {
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      
+      if (AppState.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun text-yellow-400';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.className = 'fa-solid fa-moon text-slate-700';
+      }
+
+      themeBtn.addEventListener('click', () => {
+        AppState.theme = AppState.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('sanatana_theme', AppState.theme);
+        initTheme();
+      });
+    }
+
+    // Language Selector Handler
+    function initI18n() {
+      const select = document.getElementById('langSelector');
+      select.value = AppState.lang;
+
+      const updateTexts = () => {
+        const dictionary = i18n[AppState.lang] || i18n.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dictionary[key]) el.textContent = dictionary[key];
+        });
+      };
+
+      select.addEventListener('change', (e) => {
+        AppState.lang = e.target.value;
+        localStorage.setItem('sanatana_lang', AppState.lang);
+        updateTexts();
+      });
+
+      updateTexts();
+    }
+
+    // Web Audio API Sound Generator
+    function getAudioContext() {
+      if (!AppState.audioCtx) {
+        AppState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (AppState.audioCtx.state === 'suspended') {
+        AppState.audioCtx.resume();
+      }
+      return AppState.audioCtx;
+    }
+
+    function playOmChime() {
+      const ctx = getAudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(432, ctx.currentTime);
+      
+      gain.gain.setValueAtTime(0.01, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.4, ctx.currentTime + 1.5);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 6.0);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start();
+      osc.stop(ctx.currentTime + 6.0);
+    }
+
+    function playTempleBell() {
+      const ctx = getAudioContext();
+      const freqs = [528, 1056, 1584];
+      freqs.forEach(f => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.setValueAtTime(f, ctx.currentTime);
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 3.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 3.5);
+      });
+    }
+
+    // YOUTUBE VIDEO EMBED MODAL HANDLER
+    function openVideoModal(ytId, title, origUrl) {
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('videoModalIframe');
+      const titleEl = document.getElementById('videoModalTitle');
+      const fallbackBtn = document.getElementById('videoModalFallbackBtn');
+
+      titleEl.innerHTML = `<i class="fa-solid fa-circle-play text-saffron-500 mr-2"></i> ${title}`;
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+      fallbackBtn.href = origUrl || `https://www.youtube.com/watch?v=${ytId}`;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('videoModalIframe');
+      iframe.src = '';
+      modal.classList.add('hidden');
+    }
+
+    // YouTube Audio Player Setup
+    function onYouTubeIframeAPIReady() {
+      AppState.ytReady = true;
+    }
+
+    function playYtTrack(index) {
+      AppState.currentTrackIndex = index;
+      const track = ChantsData[index];
+      
+      const floatWidget = document.getElementById('floatingAudioPlayer');
+      floatWidget.classList.remove('hidden');
+      document.getElementById('floatTrackTitle').textContent = track.title;
+      document.getElementById('floatTrackSubtitle').textContent = track.artist;
+
+      if (!AppState.ytPlayer) {
+        AppState.ytPlayer = new YT.Player('ytIframeBridge', {
+          height: '0',
+          width: '0',
+          videoId: track.ytId,
+          playerVars: { 'autoplay': 1, 'controls': 0 },
+          events: {
+            'onReady': (e) => { e.target.playVideo(); AppState.isPlaying = true; updatePlayIcons(); },
+            'onStateChange': onYtStateChange
+          }
+        });
+      } else {
+        AppState.ytPlayer.loadVideoById(track.ytId);
+        AppState.isPlaying = true;
+        updatePlayIcons();
+      }
+    }
+
+    function onYtStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED) {
+        if (AppState.isLoop108) {
+          AppState.ytPlayer.playVideo();
+        } else if (AppState.currentTrackIndex !== null && AppState.currentTrackIndex < ChantsData.length - 1) {
+          playYtTrack(AppState.currentTrackIndex + 1);
+        } else {
+          AppState.isPlaying = false;
+          updatePlayIcons();
+        }
+      }
+    }
+
+    function updatePlayIcons() {
+      const icon = document.getElementById('floatPlayIcon');
+      if (AppState.isPlaying) {
+        icon.className = 'fa-solid fa-pause';
+      } else {
+        icon.className = 'fa-solid fa-play';
+      }
+    }
+
+    /* ==========================================================================
+       4. CANVAS RENDERING (HERO BACKGROUND, SRI YANTRA, MANDALA STUDIO)
+       ========================================================================== */
+    
+    // Background Starfield & Floating Geometry Particles
+    function initHeroBgCanvas() {
+      const canvas = document.getElementById('heroBgCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      const particles = [];
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2 + 0.5,
+          alpha: Math.random(),
+          speed: Math.random() * 0.3 + 0.1
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#ffd700';
+        particles.forEach(p => {
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          p.y -= p.speed;
+          if (p.y < 0) p.y = height;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+    }
+
+    // Sri Yantra Geometry Canvas Generator
+    function initSriYantra() {
+      const canvas = document.getElementById('sriYantraCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let angle = 0;
+      let speed = 0.008;
+
+      const speedSlider = document.getElementById('sriSpeedSlider');
+      if (speedSlider) {
+        speedSlider.addEventListener('input', (e) => speed = parseFloat(e.target.value));
+      }
+
+      function renderSri() {
+        ctx.clearRect(0, 0, 380, 380);
+        ctx.save();
+        ctx.translate(190, 190);
+        ctx.rotate(angle);
+
+        // Bhupura Outer Enclosure
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#ffd700';
+        ctx.strokeRect(-160, -160, 320, 320);
+        ctx.strokeRect(-170, -170, 340, 340);
+
+        // Concentric Circles
+        for (let r of [140, 120, 100]) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Interlocking Triangles
+        const triangles = [
+          { y1: -90, y2: 60, dir: 1 },  // Up (Shiva)
+          { y1: 90, y2: -60, dir: -1 }, // Down (Shakti)
+          { y1: -75, y2: 50, dir: 1 },
+          { y1: 75, y2: -50, dir: -1 },
+          { y1: -55, y2: 40, dir: 1 },
+          { y1: 55, y2: -40, dir: -1 },
+          { y1: -35, y2: 25, dir: 1 },
+          { y1: 35, y2: -25, dir: -1 },
+          { y1: -20, y2: 15, dir: 1 }
+        ];
+
+        triangles.forEach((t, i) => {
+          ctx.beginPath();
+          ctx.strokeStyle = i % 2 === 0 ? '#ff6600' : '#ffd700';
+          const size = 110 - i * 10;
+          if (t.dir === 1) {
+            ctx.moveTo(0, t.y1);
+            ctx.lineTo(-size, t.y2);
+            ctx.lineTo(size, t.y2);
+          } else {
+            ctx.moveTo(0, t.y1);
+            ctx.lineTo(-size, t.y2);
+            ctx.lineTo(size, t.y2);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        });
+
+        // Central Bindu Point
+        ctx.beginPath();
+        ctx.fillStyle = '#ffd700';
+        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+        angle += speed;
+        requestAnimationFrame(renderSri);
+      }
+      renderSri();
+    }
+
+    // Interactive Mandala Studio Drawing Engine
+    function initMandalaStudio() {
+      const canvas = document.getElementById('mandalaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let lastX = 0, lastY = 0;
+
+      const colorPicker = document.getElementById('mandalaColorPicker');
+      const symmetrySelect = document.getElementById('mandalaSymmetrySelect');
+      const clearBtn = document.getElementById('clearMandalaBtn');
+      const downloadBtn = document.getElementById('downloadMandalaBtn');
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left,
+          y: (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top
+        };
+      }
+
+      function draw(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        const folds = parseInt(symmetrySelect.value);
+        const color = colorPicker.value;
+
+        const cx = 190, cy = 190;
+        const x1 = lastX - cx, y1 = lastY - cy;
+        const x2 = pos.x - cx, y2 = pos.y - cy;
+
+        ctx.strokeStyle = color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = color;
+
+        for (let i = 0; i < folds; i++) {
+          const angle = (Math.PI * 2 / folds) * i;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          // Mirrored Reflection
+          ctx.scale(1, -1);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        lastX = pos.x;
+        lastY = pos.y;
+      }
+
+      canvas.addEventListener('mousedown', (e) => { drawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; });
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', () => drawing = false);
+      canvas.addEventListener('mouseleave', () => drawing = false);
+
+      canvas.addEventListener('touchstart', (e) => { drawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; });
+      canvas.addEventListener('touchmove', draw);
+      canvas.addEventListener('touchend', () => drawing = false);
+
+      clearBtn.addEventListener('click', () => {
+        ctx.clearRect(0, 0, 380, 380);
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'sanatana-mandala.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+
+    /* ==========================================================================
+       5. GALLERY & LIGHTBOX SYSTEM (ALL 41 IMAGES)
+       ========================================================================== */
+    function renderGallery(filterText = '', onlyFavs = false) {
+      const grid = document.getElementById('galleryGrid');
+      if (!grid) return;
+
+      let filtered = GalleryImages;
+      if (onlyFavs) {
+        filtered = filtered.filter(img => AppState.galleryFavs.includes(img.id));
+      }
+      if (filterText.trim() !== '') {
+        const q = filterText.toLowerCase();
+        filtered = filtered.filter(img => img.title.toLowerCase().includes(q) || img.id.toString() === q);
+      }
+
+      document.getElementById('favCount').textContent = AppState.galleryFavs.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 font-cinzel text-xs">No images found in gallery.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(img => {
+        const isFav = AppState.galleryFavs.includes(img.id);
+        return `
+          <div class="glass-card rounded-xl overflow-hidden border border-gold-600/30 group relative cursor-pointer gold-border-glow transition-all duration-300" onclick="openLightbox(${img.id - 1})">
+            <div class="aspect-square bg-slate-950 overflow-hidden relative">
+              <img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center text-gold-400 bg-slate-900 p-2 text-center\'><span class=\'text-2xl font-devanagari font-bold\'>ॐ</span><span class=\'text-[10px] font-cinzel text-slate-400 mt-1\'>Image ${img.id}</span></div>';">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span class="font-cinzel text-[11px] font-bold text-gold-300 truncate">${img.title}</span>
+              </div>
+              <button onclick="event.stopPropagation(); toggleGalleryFav(${img.id})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-950/80 border border-gold-600/30 text-xs flex items-center justify-center transition-colors ${isFav ? 'text-saffron-500' : 'text-slate-400 hover:text-white'}">
+                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+            </div>
+            <div class="p-2 flex items-center justify-between text-[10px] font-mono text-slate-400 border-t border-gold-600/20 bg-slate-950/40">
+              <span>Image ${img.id} / 41</span>
+              <span class="text-saffron-400 font-cinzel">View Darshan</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleGalleryFav(imgId) {
+      if (AppState.galleryFavs.includes(imgId)) {
+        AppState.galleryFavs = AppState.galleryFavs.filter(id => id !== imgId);
+      } else {
+        AppState.galleryFavs.push(imgId);
+      }
+      localStorage.setItem('sanatana_gallery_favs', JSON.stringify(AppState.galleryFavs));
+      renderGallery(document.getElementById('gallerySearchInput').value, document.getElementById('galleryFilterFavs').classList.contains('active'));
+      updateLightboxFavBtn();
+    }
+
+    function openLightbox(index) {
+      AppState.activeLightboxIndex = index;
+      const modal = document.getElementById('galleryLightbox');
+      updateLightboxContent();
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('galleryLightbox');
+      modal.classList.add('hidden');
+      AppState.isZoomed = false;
+      document.getElementById('lightboxImg').style.transform = 'scale(1)';
+    }
+
+    function updateLightboxContent() {
+      const imgData = GalleryImages[AppState.activeLightboxIndex];
+      const img = document.getElementById('lightboxImg');
+      const counter = document.getElementById('lightboxCounter');
+      const caption = document.getElementById('lightboxCaption');
+
+      counter.textContent = `Image ${imgData.id} / 41`;
+      caption.textContent = `🌺 ${imgData.title} — Sanatana Divine Darshan`;
+      img.src = imgData.src;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%230f0f1a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ffd700" font-size="48">ॐ</text></svg>';
+      };
+
+      updateLightboxFavBtn();
+    }
+
+    function updateLightboxFavBtn() {
+      const imgData = GalleryImages[AppState.activeLightboxIndex];
+      const favIcon = document.getElementById('lightboxFavIcon');
+      const isFav = AppState.galleryFavs.includes(imgData.id);
+      if (isFav) {
+        favIcon.className = 'fa-solid fa-heart text-saffron-500';
+      } else {
+        favIcon.className = 'fa-regular fa-heart text-slate-300';
+      }
+    }
+
+    function initLightbox() {
+      document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+      
+      document.getElementById('lightboxPrevBtn').addEventListener('click', () => {
+        AppState.activeLightboxIndex = (AppState.activeLightboxIndex - 1 + GalleryImages.length) % GalleryImages.length;
+        updateLightboxContent();
+      });
+
+      document.getElementById('lightboxNextBtn').addEventListener('click', () => {
+        AppState.activeLightboxIndex = (AppState.activeLightboxIndex + 1) % GalleryImages.length;
+        updateLightboxContent();
+      });
+
+      document.getElementById('lightboxFavBtn').addEventListener('click', () => {
+        const imgData = GalleryImages[AppState.activeLightboxIndex];
+        toggleGalleryFav(imgData.id);
+      });
+
+      document.getElementById('lightboxZoomBtn').addEventListener('click', () => {
+        const img = document.getElementById('lightboxImg');
+        AppState.isZoomed = !AppState.isZoomed;
+        img.style.transform = AppState.isZoomed ? 'scale(1.5)' : 'scale(1)';
+      });
+
+      // Keyboard Navigation
+      window.addEventListener('keydown', (e) => {
+        const lightbox = document.getElementById('galleryLightbox');
+        if (!lightbox.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') document.getElementById('lightboxPrevBtn').click();
+          if (e.key === 'ArrowRight') document.getElementById('lightboxNextBtn').click();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       6. DYNAMIC UI BUILDERS & EVENT INITIALIZATION
+       ========================================================================== */
+    
+    // Render Scripture Tabs
+    function renderScriptures(tabKey = 'gita') {
+      const container = document.getElementById('scriptureTabContent');
+      let html = '';
+
+      if (tabKey === 'gita') {
+        html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` +
+          ScripturesData.gita.map(item => `
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-gold-600/30 hover:border-gold-500 transition-colors">
+              <div class="flex justify-between text-xs font-mono text-saffron-400 mb-1">
+                <span>Chapter ${item.ch}</span>
+                <span>${item.verses}</span>
+              </div>
+              <h4 class="font-cinzel font-bold text-base text-gold-300 mb-1">${item.title}</h4>
+              <p class="text-xs text-slate-300">${item.desc}</p>
+            </div>
+          `).join('') + `</div>`;
+      } else if (tabKey === 'vedas') {
+        html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` +
+          ScripturesData.vedas.map(v => `
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-gold-600/30">
+              <h4 class="font-cinzel font-bold text-lg text-gold-400 mb-1">${v.name}</h4>
+              <span class="text-[11px] font-mono text-saffron-400 block mb-2">${v.hymns}</span>
+              <p class="text-xs text-slate-300 leading-relaxed">${v.desc}</p>
+            </div>
+          `).join('') + `</div>`;
+      } else if (tabKey === 'upanishads') {
+        html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` +
+          ScripturesData.upanishads.map(u => `
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-gold-600/30">
+              <h4 class="font-cinzel font-bold text-base text-gold-300 mb-1">${u.name}</h4>
+              <p class="text-xs text-slate-300 italic">"${u.text}"</p>
+            </div>
+          `).join('') + `</div>`;
+      } else if (tabKey === 'puranas') {
+        html = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">` +
+          ScripturesData.puranas.map(p => `
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-gold-600/30">
+              <h4 class="font-cinzel font-bold text-base text-gold-300 mb-1">${p.name}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${p.list}</p>
+            </div>
+          `).join('') + `</div>`;
+      } else if (tabKey === 'epics') {
+        html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` +
+          ScripturesData.epics.map(e => `
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-gold-600/30">
+              <h4 class="font-cinzel font-bold text-lg text-gold-300 mb-1">${e.title}</h4>
+              <span class="text-[11px] font-mono text-saffron-400 block mb-2">${e.kandas || e.parvas}</span>
+              <p class="text-xs text-slate-300 leading-relaxed">${e.desc}</p>
+            </div>
+          `).join('') + `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Render Deity Cards
+    function renderDeities(filter = 'all') {
+      const grid = document.getElementById('deitiesGrid');
+      const filtered = filter === 'all' ? DeitiesData : DeitiesData.filter(d => d.cat === filter);
+
+      grid.innerHTML = filtered.map(d => `
+        <div class="glass-card rounded-2xl p-6 border border-gold-600/30 gold-border-glow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-4xl">${d.icon}</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-saffron-600/20 text-saffron-400 border border-saffron-500/30 font-semibold uppercase">${d.cat}</span>
+            </div>
+            <h3 class="font-cinzel font-bold text-xl text-gold-300 mb-0.5">${d.name}</h3>
+            <span class="font-devanagari text-xs text-saffron-400 font-semibold block mb-2">${d.sa}</span>
+            <p class="text-xs text-slate-300 mb-4 leading-relaxed">${d.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-gold-600/20">
+            <span class="text-[10px] font-mono text-slate-400 block mb-1">Mantra:</span>
+            <code class="text-xs font-semibold text-gold-400 block">${d.mantra}</code>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Audio Chants & Video Cards
+    function renderChants() {
+      const grid = document.getElementById('chantsGrid');
+      grid.innerHTML = ChantsData.map((c, i) => `
+        <div class="glass-card rounded-xl p-4 border border-gold-600/20 flex flex-col justify-between hover:border-gold-500 transition-all space-y-3">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-lg bg-saffron-600/20 border border-saffron-500/40 flex items-center justify-center text-saffron-400 font-bold flex-shrink-0">
+              ॐ
+            </div>
+            <div class="min-w-0 flex-grow">
+              <h4 class="font-cinzel font-bold text-xs text-gold-300 truncate">${c.title}</h4>
+              <p class="text-[10px] text-slate-400 truncate">${c.artist} • ${c.duration}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-gold-600/20 text-[11px] font-cinzel">
+            <button onclick="playYtTrack(${i})" class="flex-1 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-slate-950 font-bold transition-colors flex items-center justify-center space-x-1">
+              <i class="fa-solid fa-play text-[10px]"></i>
+              <span>Listen</span>
+            </button>
+            <button onclick="openVideoModal('${c.ytId}', '${c.title.replace(/'/g, "\\'")}', '${c.origUrl}')" class="flex-1 py-1.5 rounded-lg bg-saffron-600 hover:bg-saffron-500 text-white font-bold transition-colors flex items-center justify-center space-x-1">
+              <i class="fa-solid fa-circle-play text-[10px]"></i>
+              <span>Watch Video</span>
+            </button>
+            <a href="${c.origUrl}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-red-400 transition-colors" title="Open directly on YouTube">
+              <i class="fa-brands fa-youtube text-sm"></i>
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Festivals Grid
+    function renderFestivals() {
+      const grid = document.getElementById('festivalsGrid');
+      if (!grid) return;
+      grid.innerHTML = FestivalsData.map(f => `
+        <div class="glass-card rounded-xl p-5 border border-gold-600/30">
+          <span class="text-[10px] font-mono text-saffron-400 block mb-1">${f.tithi}</span>
+          <h4 class="font-cinzel font-bold text-lg text-gold-300 mb-1">${f.name}</h4>
+          <span class="text-xs text-slate-400 font-semibold block mb-2">Deity: ${f.deity}</span>
+          <p class="text-xs text-slate-300 leading-relaxed">${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Shad-Darshana Grid
+    function renderDarshana() {
+      const grid = document.getElementById('darshanaGrid');
+      if (!grid) return;
+      grid.innerHTML = DarshanaData.map(d => `
+        <div class="glass-card rounded-xl p-5 border border-gold-600/30">
+          <span class="text-[10px] font-mono text-saffron-400 block mb-1">Founder: ${d.founder}</span>
+          <h4 class="font-cinzel font-bold text-lg text-gold-300 mb-2">${d.name} Darshana</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${d.focus}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Quiz Engine
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+
+      if (currentQuizIndex >= QuizQuestions.length) {
+        container.innerHTML = `
+          <div class="text-center py-8 space-y-4">
+            <span class="text-5xl">🏆</span>
+            <h3 class="font-cinzelDeco font-bold text-2xl text-gold-300">Dharma Wisdom Completed!</h3>
+            <p class="font-mono text-lg text-saffron-400">Your Score: ${quizScore} / ${QuizQuestions.length}</p>
+            <p class="text-xs text-slate-300 max-w-md mx-auto">"Vedabhyaso hi Vipranam Swadhyayo Paramo Tapah" — Continuous study of sacred wisdom is the supreme penance.</p>
+            <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-saffron-600 to-gold-600 text-slate-950 font-bold text-xs uppercase tracking-wider hover:scale-105 transition-all">
+              Retake Wisdom Quiz
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = QuizQuestions[currentQuizIndex];
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex justify-between items-center text-xs font-mono text-saffron-400">
+            <span>Question ${currentQuizIndex + 1} of ${QuizQuestions.length}</span>
+            <span>Score: ${quizScore}</span>
+          </div>
+          <h3 class="font-cinzel font-bold text-lg md:text-xl text-gold-300 leading-relaxed">${q.q}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${q.options.map((opt, i) => `
+              <button onclick="submitAnswer(${i})" class="p-4 rounded-xl glass-card border border-gold-600/30 hover:border-gold-400 text-left text-xs font-sans text-slate-200 hover:text-gold-300 transition-all">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitAnswer(chosenIndex) {
+      const q = QuizQuestions[currentQuizIndex];
+      if (chosenIndex === q.correct) {
+        quizScore++;
+      }
+      currentQuizIndex++;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    // Pranayama Timer Logic
+    let breatheTimer = null;
+    function initPranayama() {
+      const startBtn = document.getElementById('startBreatheBtn');
+      const stopBtn = document.getElementById('stopBreatheBtn');
+      const phaseText = document.getElementById('breathePhaseText');
+      const timerText = document.getElementById('breatheTimerText');
+      const circle = document.getElementById('breatheCircle');
+
+      let step = 0;
+      startBtn.addEventListener('click', () => {
+        if (breatheTimer) clearInterval(breatheTimer);
+        let seconds = 4;
+        const phases = ['Inhale (Prāna)', 'Hold (Kumbhaka)', 'Exhale (Rechaka)', 'Hold (Shūnyaka)'];
+        let phaseIdx = 0;
+
+        playOmChime();
+        phaseText.textContent = phases[phaseIdx];
+        timerText.textContent = `${seconds}s`;
+        circle.style.transform = 'scale(1.3)';
+
+        breatheTimer = setInterval(() => {
+          seconds--;
+          if (seconds <= 0) {
+            phaseIdx = (phaseIdx + 1) % 4;
+            seconds = 4;
+            phaseText.textContent = phases[phaseIdx];
+            circle.style.transform = (phaseIdx === 0 || phaseIdx === 1) ? 'scale(1.3)' : 'scale(1.0)';
+          }
+          timerText.textContent = `${seconds}s`;
+        }, 1000);
+      });
+
+      stopBtn.addEventListener('click', () => {
+        if (breatheTimer) clearInterval(breatheTimer);
+        phaseText.textContent = 'Ready';
+        timerText.textContent = 'Click Start';
+        circle.style.transform = 'scale(1.0)';
+      });
+    }
+
+    /* ==========================================================================
+       7. GLOBAL SEARCH & BOOKMARKS MODAL HANDLERS
+       ========================================================================== */
+    function initSearch() {
+      const openBtn = document.getElementById('openSearchBtn');
+      const closeBtn = document.getElementById('closeSearchBtn');
+      const modal = document.getElementById('searchModal');
+      const input = document.getElementById('globalSearchInput');
+      const results = document.getElementById('searchResultsList');
+
+      openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          modal.classList.remove('hidden');
+          input.focus();
+        }
+      });
+
+      input.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        if (query === '') {
+          results.innerHTML = '';
+          return;
+        }
+
+        const matches = [];
+        DeitiesData.forEach(d => {
+          if (d.name.toLowerCase().includes(query) || d.desc.toLowerCase().includes(query)) {
+            matches.push({ title: d.name, type: 'Deity', link: '#deities' });
+          }
+        });
+        ChantsData.forEach(c => {
+          if (c.title.toLowerCase().includes(query) || c.artist.toLowerCase().includes(query)) {
+            matches.push({ title: c.title, type: 'Chant', link: '#chants' });
+          }
+        });
+
+        results.innerHTML = matches.map(m => `
+          <a href="${m.link}" onclick="document.getElementById('searchModal').classList.add('hidden')" class="block p-3 rounded-lg bg-slate-900/80 border border-gold-600/20 hover:border-gold-500 transition-colors">
+            <span class="text-[10px] font-mono text-saffron-400 block">${m.type}</span>
+            <span class="font-cinzel font-bold text-gold-300 text-sm">${m.title}</span>
+          </a>
+        `).join('') || `<div class="text-center py-4 text-slate-500">No matching wisdom found.</div>`;
+      });
+    }
+
+    /* ==========================================================================
+       8. MAIN APP INITIALIZATION ENTRY POINT
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initI18n();
+      initHeroBgCanvas();
+      initSriYantra();
+      initMandalaStudio();
+      initPranayama();
+      initLightbox();
+      initSearch();
+
+      // Video Modal Close Button & Listener
+      document.getElementById('closeVideoModalBtn').addEventListener('click', closeVideoModal);
+      document.getElementById('videoModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('videoModal')) closeVideoModal();
+      });
+
+      // Render Dynamic Sections
+      renderScriptures('gita');
+      renderDeities('all');
+      renderGallery('', false);
+      renderChants();
+      renderFestivals();
+      renderDarshana();
+      renderQuiz();
+
+      // Om Audio Trigger in Hero
+      document.getElementById('heroOmTrigger').addEventListener('click', playOmChime);
+      document.getElementById('genOmBtn').addEventListener('click', playOmChime);
+      document.getElementById('genBellBtn').addEventListener('click', playTempleBell);
+      document.getElementById('genTanpuraBtn').addEventListener('click', playOmChime);
+
+      // Scripture Tab Switches
+      document.querySelectorAll('.scripture-tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.scripture-tab-btn').forEach(b => {
+            b.className = 'scripture-tab-btn px-4 py-2 rounded-lg glass-card border border-gold-600/20 text-slate-300 hover:text-gold-400 font-semibold';
+          });
+          e.target.className = 'scripture-tab-btn active px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-500 text-gold-400 font-semibold';
+          renderScriptures(e.target.getAttribute('data-tab'));
+        });
+      });
+
+      // Deity Filter Switches
+      document.querySelectorAll('.deity-filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.deity-filter-btn').forEach(b => {
+            b.className = 'deity-filter-btn px-3 py-1.5 rounded-full glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400 font-semibold';
+          });
+          e.target.className = 'deity-filter-btn px-3 py-1.5 rounded-full bg-saffron-600 text-white font-bold';
+          renderDeities(e.target.getAttribute('data-filter'));
+        });
+      });
+
+      // Gallery Filter & Search Listeners
+      const filterAllBtn = document.getElementById('galleryFilterAll');
+      const filterFavsBtn = document.getElementById('galleryFilterFavs');
+      const gallerySearchInput = document.getElementById('gallerySearchInput');
+
+      filterAllBtn.addEventListener('click', () => {
+        filterAllBtn.className = 'gallery-filter-btn active px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-500 text-gold-400 font-semibold transition-all';
+        filterFavsBtn.className = 'gallery-filter-btn px-4 py-2 rounded-lg glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400 font-semibold transition-all';
+        renderGallery(gallerySearchInput.value, false);
+      });
+
+      filterFavsBtn.addEventListener('click', () => {
+        filterFavsBtn.className = 'gallery-filter-btn active px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-500 text-gold-400 font-semibold transition-all';
+        filterAllBtn.className = 'gallery-filter-btn px-4 py-2 rounded-lg glass-card border border-gold-600/30 text-slate-300 hover:text-gold-400 font-semibold transition-all';
+        renderGallery(gallerySearchInput.value, true);
+      });
+
+      gallerySearchInput.addEventListener('input', (e) => {
+        renderGallery(e.target.value, filterFavsBtn.classList.contains('active'));
+      });
+
+      // Mobile Drawer Toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileBtn.addEventListener('click', () => {
+        mobileDrawer.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // Floating Player Controls
+      document.getElementById('floatCloseBtn').addEventListener('click', () => {
+        document.getElementById('floatingAudioPlayer').classList.add('hidden');
+        if (AppState.ytPlayer && AppState.isPlaying) {
+          AppState.ytPlayer.pauseVideo();
+          AppState.isPlaying = false;
+          updatePlayIcons();
+        }
+      });
+
+      document.getElementById('floatPlayBtn').addEventListener('click', () => {
+        if (!AppState.ytPlayer) return;
+        if (AppState.isPlaying) {
+          AppState.ytPlayer.pauseVideo();
+          AppState.isPlaying = false;
+        } else {
+          AppState.ytPlayer.playVideo();
+          AppState.isPlaying = true;
+        }
+        updatePlayIcons();
+      });
+
+      document.getElementById('floatNextBtn').addEventListener('click', () => {
+        if (AppState.currentTrackIndex !== null && AppState.currentTrackIndex < ChantsData.length - 1) {
+          playYtTrack(AppState.currentTrackIndex + 1);
+        }
+      });
+
+      document.getElementById('floatPrevBtn').addEventListener('click', () => {
+        if (AppState.currentTrackIndex !== null && AppState.currentTrackIndex > 0) {
+          playYtTrack(AppState.currentTrackIndex - 1);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
